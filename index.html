@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chisee Atelier — Digital Reviewers &amp; Academic Resources</title>
+
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', '"Times New Roman"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          colors: {
+            atelier: {
+              surface: '#fff8fa',
+              blush: '#fdecef',
+              rose: '#f8dce3',
+              accent: '#b55476',
+              deep: '#8f3d5a',
+              ink: '#3e222c',
+              muted: '#7a4b5f',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #fdecef;
+      background-image: radial-gradient(#f8dce3 1.4px, transparent 1.4px);
+      background-size: 26px 26px;
+      color: #3e222c;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+
+    .sticky-header-shell {
+      background-color: rgba(255, 248, 250, 0.96);
+      border-bottom: 1px solid #f8dce3;
+      box-shadow: 0 4px 16px rgba(143, 61, 90, 0.07);
+    }
+
+    .scallop-ribbon-divider {
+      height: 11px;
+      width: 100%;
+      background-color: #fdecef;
+      background-image: radial-gradient(circle at 7px 5px, #e9a8be 4.6px, #d98aa6 5px, transparent 5.6px);
+      background-size: 14px 11px;
+      background-repeat: repeat-x;
+    }
+
+    .how-to-avail-box {
+      position: relative;
+      background-color: #ffffff;
+      border: 1.5px solid #f8dce3;
+      border-radius: 1.35rem;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(143, 61, 90, 0.05);
+    }
+
+    .how-to-avail-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 9px;
+      background-image: radial-gradient(circle at 7px 0px, transparent 4.8px, #f5c6d4 5.1px, #f5c6d4 6.6px, transparent 6.9px);
+      background-size: 14px 9px;
+      background-repeat: repeat-x;
+      pointer-events: none;
+    }
+
+    @keyframes motifDriftA {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-9px) rotate(5deg);
+      }
+    }
+
+    @keyframes motifDriftB {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(8px) rotate(-5deg);
+      }
+    }
+
+    .motif-float-a {
+      animation: motifDriftA 6.6s ease-in-out infinite;
+    }
+
+    .motif-float-b {
+      animation: motifDriftB 7.8s ease-in-out infinite;
+    }
+
+    .atelier-surface-card {
+      background: linear-gradient(180deg, rgba(255, 248, 250, 0.96) 0%, rgba(253, 236, 239, 0.92) 100%);
+      border: 1.5px solid #f8dce3;
+      box-shadow:
+        0 14px 36px rgba(143, 61, 90, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .atelier-surface-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-image: radial-gradient(circle at 6.5px 0px, transparent 4.6px, #f5c6d4 4.9px, #f5c6d4 6.4px, transparent 6.7px);
+      background-size: 13px 8px;
+      background-repeat: repeat-x;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .atelier-inner-panel {
+      background-color: rgba(255, 248, 250, 0.85);
+      border: 1.5px solid #f8dce3;
+      box-shadow: 0 6px 20px rgba(143, 61, 90, 0.05);
+    }
+
+    .promo-inner-card {
+      background-color: #fdecef;
+      border: 1.5px solid #f8dce3;
+      border-radius: 1.45rem;
+      padding: 1.45rem 1.6rem;
+    }
+
+    .reviewer-card {
+      background: #fff8fa;
+      border: 1.5px solid #f8dce3;
+      box-shadow: 0 6px 20px rgba(143, 61, 90, 0.05);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .reviewer-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background-image: radial-gradient(circle at 6px 0px, transparent 4.5px, #f5c6d4 4.8px, #f5c6d4 6.2px, transparent 6.5px);
+      background-size: 12px 8px;
+      background-repeat: repeat-x;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .reviewer-card:hover {
+      transform: translateY(-2px);
+      border-color: #e6afc0;
+      box-shadow: 0 10px 24px rgba(181, 84, 118, 0.12);
+    }
+
+    button,
+    [role="button"] {
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    button:active,
+    [role="button"]:active {
+      transform: scale(0.97);
+    }
+
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px #fff8fa, 0 0 0 5px rgba(181, 84, 118, 0.45);
+    }
+
+    .modal-input-pill {
+      background-color: #ffffff;
+      border: 1.5px solid #f8dce3;
+      color: #3e222c;
+      border-radius: 9999px;
+      height: 45px;
+      padding: 0 16px;
+      font-size: 0.875rem;
+      width: 100%;
+    }
+
+    .modal-input-pill::placeholder {
+      color: #b59aa5;
+    }
+
+    .cart-line-card {
+      background-color: #ffffff;
+      border: 1.5px solid #f8dce3;
+      border-radius: 1.15rem;
+      padding: 12px 15px;
+      box-shadow: 0 2px 8px rgba(143, 61, 90, 0.04);
+    }
+
+    .qty-circle-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: #fdecef;
+      border: 1.5px solid #f8dce3;
+      color: #8f3d5a;
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .qty-circle-btn:hover {
+      background-color: #f8dce3;
+      border-color: #e6afc0;
+      color: #3e222c;
+    }
+
+    #toast-container {
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast-banner {
+      background-color: #fff8fa;
+      color: #3e222c;
+      border: 2px solid #b55476;
+      box-shadow: 0 12px 28px rgba(62, 34, 44, 0.22);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-atelier-rose selection:text-atelier-ink">
+
+  <!-- Sticky Top Navigation Bar -->
+  <header id="top" class="sticky top-0 z-40 w-full sticky-header-shell">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2 min-w-0 shrink-0">
+        <span class="font-editorial text-lg sm:text-xl font-semibold text-atelier-ink tracking-tight">
+          Chisee Atelier
+        </span>
+        <span class="text-atelier-accent font-editorial text-lg">୨ৎ</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-atelier-ink">
+        <a href="#catalog-section" class="hover:text-atelier-deep py-1">Reviewers</a>
+        <button type="button" id="nav-payment-btn" class="hover:text-atelier-deep py-1 font-medium">
+          View Payment Details
+        </button>
+        <button
+          type="button"
+          id="nav-order-btn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-atelier-accent hover:bg-atelier-deep text-white shadow-sm shrink-0"
+        >
+          <span>My Order</span>
+          <span
+            id="nav-cart-summary"
+            class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full text-[11px] font-mono font-semibold bg-atelier-surface text-atelier-deep"
+          >
+            0
+          </span>
+        </button>
+      </nav>
+    </div>
+    <div aria-hidden="true" class="scallop-ribbon-divider"></div>
+  </header>
+
+  <!-- Floating Decorative Coquette Motifs -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
+    <span class="motif-float-a absolute top-24 left-5 sm:left-10 text-xl sm:text-2xl text-atelier-accent/55 font-editorial">୨ৎ</span>
+    <span class="motif-float-b absolute top-28 right-6 sm:right-12 text-lg sm:text-xl text-atelier-accent/55">✦</span>
+    <span class="motif-float-b hidden md:block absolute top-[43%] left-6 text-xl text-atelier-accent/50">✿</span>
+    <span class="motif-float-a hidden md:block absolute top-[58%] right-7 text-xl text-atelier-accent/55">♡</span>
+    <span class="motif-float-a hidden sm:block bottom-16 left-9 text-xl text-atelier-accent/50">❀</span>
+    <span class="motif-float-b bottom-14 right-8 text-xl text-atelier-accent/60 font-editorial">୨ৎ</span>
+  </div>
+
+  <!-- Toast Root -->
+  <div id="toast-container" class="fixed top-20 right-4 sm:right-6 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2rem)]"></div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-10">
+
+    <!-- Hero Banner -->
+    <section aria-labelledby="hero-heading" class="text-center max-w-2xl mx-auto pt-2 pb-2">
+      <h1 id="hero-heading" class="font-editorial text-4xl sm:text-6xl font-bold text-atelier-ink tracking-tight leading-[1.08]">
+        Chisee Atelier
+      </h1>
+      <p class="mt-2.5 font-editorial italic text-lg sm:text-2xl text-atelier-muted">
+        Digital Reviewers &amp; Academic Resources
+      </p>
+      <p class="mt-1.5 text-xs sm:text-sm font-normal text-atelier-muted">
+        Your study companion for smarter learning.
+      </p>
+      <div class="mt-5">
+        <a
+          href="#catalog-section"
+          class="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-atelier-accent hover:bg-atelier-deep text-white shadow-sm"
+        >
+          Browse Reviewers
+        </a>
+      </div>
+    </section>
+
+    <!-- About Chisee Notes Section -->
+    <section id="about-notes" aria-labelledby="about-heading" class="atelier-surface-card rounded-[2rem] p-6 sm:p-9 lg:p-11">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div
+            class="relative w-full min-h-[240px] sm:min-h-[270px] rounded-3xl border border-atelier-rose overflow-hidden shadow-sm bg-atelier-blush bg-cover bg-center"
+            style="background-image: url('frienciss.jpg');"
+          >
+            <img
+              src="frienciss.jpg"
+              alt="Chisee Notes Feature Background"
+              class="w-full h-full min-h-[240px] sm:min-h-[270px] object-cover block"
+              onerror="this.style.display='none';"
+            />
+          </div>
+
+          <div class="rounded-3xl bg-atelier-surface border border-atelier-rose p-5 shadow-sm">
+            <h3 class="font-editorial text-xl font-normal text-atelier-ink leading-snug">
+              Created by a Student, For Students
+            </h3>
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.13em] text-atelier-deep mt-1">
+              BSED — ENGLISH MAJOR
+            </p>
+            <ul class="mt-3.5 space-y-2 text-xs sm:text-sm text-atelier-ink/90">
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-atelier-accent mt-1.5 shrink-0"></span>
+                <span>Aesthetic &amp; clutter-free layouts</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-atelier-accent mt-1.5 shrink-0"></span>
+                <span>Color-coded key terms &amp; tables</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-atelier-accent mt-1.5 shrink-0"></span>
+                <span>Practice questions included</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h2 id="about-heading" class="font-editorial text-3xl sm:text-4xl font-normal text-atelier-ink leading-snug">
+            About Chisee Notes
+          </h2>
+          <p class="text-sm sm:text-[15px] text-atelier-ink/90 leading-relaxed">
+            Welcome to <span class="font-medium text-atelier-ink">Chisee Notes</span>! Your online study companion dedicated to providing helpful, creative, and accessible digital reviewers and academic resources.
+          </p>
+          <p class="text-sm sm:text-[15px] text-atelier-muted leading-relaxed">
+            Created by a <span class="font-medium text-atelier-ink">Bachelor of Secondary Education (BSEd) English Major</span> student, this space is designed to help fellow students review smarter, master key concepts, and ace their exams with confidence—without feeling overwhelmed by messy, unorganized handouts.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <span class="px-4 py-2 rounded-full bg-atelier-surface border border-atelier-rose text-xs font-medium text-atelier-ink shadow-2xs">
+              Organized Reviewers
+            </span>
+            <span class="px-4 py-2 rounded-full bg-atelier-surface border border-atelier-rose text-xs font-medium text-atelier-ink shadow-2xs">
+              Clear Summaries
+            </span>
+            <span class="px-4 py-2 rounded-full bg-atelier-surface border border-atelier-rose text-xs font-medium text-atelier-ink shadow-2xs">
+              English &amp; Educ Focus
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boxed Section: Reviewers & Study Packages down to bottom of products -->
+    <section
+      id="catalog-section"
+      aria-labelledby="catalog-heading"
+      class="atelier-surface-card rounded-[2rem] p-6 sm:p-9 lg:p-11 space-y-8"
+    >
+      <div class="text-center max-w-2xl mx-auto px-2 pt-1">
+        <h2 id="catalog-heading" class="font-editorial text-3xl sm:text-5xl font-normal text-atelier-ink tracking-tight">
+          Reviewers &amp; Study Packages
+        </h2>
+        <p class="mt-4 font-editorial italic text-lg sm:text-xl text-atelier-ink">
+          Hello po! This is Chisee! ♡
+        </p>
+        <p class="mt-3 font-editorial italic text-sm sm:text-base text-atelier-muted leading-relaxed">
+          I'm finally back! Thank you so much po for waiting and for staying with Chisee. I truly appreciate your patience and support!
+        </p>
+        <p class="mt-2 font-editorial italic text-sm sm:text-base text-atelier-muted leading-relaxed">
+          I'm happy to share that Chisee is officially back with an <span class="not-italic font-medium text-atelier-deep">UPDATED PRICELIST!</span> <span class="not-italic text-atelier-accent font-editorial">୨ৎ</span>
+        </p>
+        <p class="mt-2 font-editorial italic text-sm sm:text-base text-atelier-muted leading-relaxed">
+          You may now browse the available reviewers, individual files, and academic collections below. Feel free to check the packages and inclusions, and message me anytime if you have questions!
+        </p>
+      </div>
+
+      <!-- Filter Pills & Search Toolbar -->
+      <div class="atelier-inner-panel rounded-[1.65rem] p-4 sm:p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div id="filter-pills" class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-atelier-accent text-white shadow-sm"
+            >
+              All Reviewers
+            </button>
+            <button
+              type="button"
+              data-filter="smaller-collections"
+              class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-atelier-ink border border-atelier-rose hover:border-atelier-accent"
+            >
+              Smaller Collections
+            </button>
+            <button
+              type="button"
+              data-filter="individual-reviewers"
+              class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-atelier-ink border border-atelier-rose hover:border-atelier-accent"
+            >
+              Individual Reviewers
+            </button>
+            <button
+              type="button"
+              data-filter="profed-standalone"
+              class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-atelier-ink border border-atelier-rose hover:border-atelier-accent"
+            >
+              ProfEd Standalone
+            </button>
+            <button
+              type="button"
+              data-filter="specialized-collections"
+              class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white text-atelier-ink border border-atelier-rose hover:border-atelier-accent"
+            >
+              Specialized Academic Reviewer Collections
+            </button>
+
+            <button
+              type="button"
+              id="toolbar-my-order-btn"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-atelier-accent hover:bg-atelier-deep text-white shadow-sm"
+            >
+              <span>My Order</span>
+              <span
+                id="toolbar-cart-count"
+                class="inline-flex items-center justify-center min-w-[1.2rem] h-5 px-1.5 rounded-full text-[11px] font-mono font-semibold bg-white text-atelier-deep"
+              >
+                0
+              </span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 lg:shrink-0">
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search reviewers..."
+              aria-label="Search reviewers"
+              class="px-4 py-2 rounded-full text-xs sm:text-sm bg-white border border-atelier-rose text-atelier-ink placeholder:text-atelier-muted/65 w-full sm:w-56"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Special Promo & Freebie Inclusion Banner (Placed at the Very Top of Catalog) -->
+      <div id="promo-banner-top" aria-label="Special Promo and Freebie Inclusion" class="atelier-inner-panel rounded-[1.65rem] p-4 sm:p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <div class="promo-inner-card flex flex-col justify-between gap-2.5">
+            <div>
+              <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-atelier-deep">
+                ୨ৎ SPECIAL PROMO
+              </p>
+              <h3 class="font-sans text-base sm:text-lg font-medium text-atelier-ink leading-snug mt-1.5">
+                A little treat for everyone! When you avail of ANY Specialized Academic Reviewer Collection, you’ll also receive ALL item for FREE!
+              </h3>
+            </div>
+            <p class="font-sans text-xs sm:text-[13px] text-atelier-muted leading-relaxed">
+
+            </p>
+          </div>
+
+          <div class="promo-inner-card flex flex-col justify-between gap-2.5">
+            <div>
+              <p class="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-atelier-deep">
+                ✦ FREEBIE INCLUSION
+              </p>
+              <h3 class="font-sans text-base sm:text-lg font-medium text-atelier-ink leading-snug mt-1.5">
+                For those availing of Take-All Bundles, you’ll also receive the Old Chisee Take-All Bundle worth ₱150 for FREE!
+              </h3>
+            </div>
+            <p class="font-sans text-xs sm:text-[13px] text-atelier-muted leading-relaxed">
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Catalog Sections Container (Smaller Collections comes right below Promo Banner) -->
+      <div id="catalog-sections-root" class="space-y-10"></div>
+
+      <!-- Empty Results State -->
+      <div id="empty-catalog-state" class="hidden text-center py-12 px-4 rounded-3xl bg-atelier-surface border border-atelier-rose">
+        <p class="font-editorial text-2xl font-normal text-atelier-ink">No matching reviewers found</p>
+        <p class="text-xs sm:text-sm text-atelier-muted mt-1">Try clearing your search or selecting another category pill.</p>
+        <button
+          type="button"
+          id="clear-filters-btn"
+          class="mt-4 px-5 py-2 rounded-full text-xs font-semibold bg-atelier-accent hover:bg-atelier-deep text-white"
+        >
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Closing Thank You Card at the Very Bottom -->
+    <section aria-label="Thank You Message" class="atelier-surface-card rounded-[2rem] p-6 sm:p-9 text-center max-w-3xl mx-auto">
+      <div class="space-y-3.5 text-sm sm:text-base text-atelier-ink/90 leading-relaxed">
+        <p class="font-editorial italic text-base sm:text-lg text-atelier-ink">
+          That's all po! Thank you so much for supporting Chisee Atelier Educnotes. Your patience, trust, and continued support mean so much to me. 🤍
+        </p>
+        <p class="font-editorial italic text-atelier-muted">
+          If you're interested in any of the available reviewers or packages, feel free to send me a message. I'll be happy to assist you!
+        </p>
+        <p class="font-editorial italic text-atelier-muted pt-1">
+          Thank you, and happy studying!
+        </p>
+        <div class="pt-3 border-t border-atelier-rose/80 max-w-md mx-auto">
+          <p class="font-editorial text-lg sm:text-xl font-normal text-atelier-ink">
+            — Chisee Atelier Educnotes
+          </p>
+          <p class="font-editorial italic text-xs sm:text-sm text-atelier-deep mt-0.5">
+            Your study companion for smarter learning! <span class="not-italic text-atelier-accent">୨ৎ</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: PACKAGE & INCLUSIONS MODAL -->
+  <div
+    id="inclusions-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-atelier-ink/45 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="inclusions-title"
+  >
+    <div class="relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[1.85rem] bg-atelier-surface border-2 border-atelier-rose shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-atelier-rose">
+        <div>
+          <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-atelier-deep font-medium">
+            AVAILABLE PACKAGES &amp; INCLUSIONS
+          </span>
+          <h3 id="inclusions-title" class="font-editorial text-2xl sm:text-3xl font-normal text-atelier-ink mt-1 leading-tight"></h3>
+        </div>
+        <button
+          type="button"
+          id="close-inclusions-modal"
+          aria-label="Close inclusions modal"
+          class="w-9 h-9 rounded-full bg-atelier-blush hover:bg-atelier-rose border border-atelier-rose text-atelier-muted flex items-center justify-center text-sm font-medium shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-5 rounded-2xl bg-atelier-blush border border-atelier-rose p-4 sm:p-5">
+        <h4 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-atelier-deep mb-2.5">
+          COLLECTION OVERVIEW
+        </h4>
+        <ul id="inclusions-list" class="space-y-2 text-xs sm:text-sm text-atelier-ink leading-relaxed"></ul>
+      </div>
+
+      <div class="mt-5">
+        <h4 class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-atelier-deep mb-2.5">
+          AVAILABLE PACKAGES (SELECT TO ADD TO CART)
+        </h4>
+        <div id="inclusions-options-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-atelier-rose flex items-center justify-between gap-4">
+        <span id="inclusions-starting-price" class="font-mono text-xs font-medium uppercase tracking-wider text-atelier-muted"></span>
+        <button
+          type="button"
+          id="inclusions-to-order-btn"
+          class="px-5 py-2.5 rounded-full bg-atelier-ink hover:bg-atelier-deep text-white font-mono text-xs font-semibold uppercase tracking-wider"
+        >
+          View My Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: YOUR CART & RECEIPT MODAL -->
+  <div
+    id="cart-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-atelier-ink/40 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-modal-title"
+  >
+    <div class="relative w-full max-w-[680px] max-h-[90vh] overflow-y-auto rounded-[1.85rem] bg-atelier-surface border-2 border-atelier-rose shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-atelier-rose">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full font-mono text-[10px] font-medium uppercase tracking-[0.14em] bg-atelier-blush text-atelier-deep border border-atelier-rose">
+            CHISEE NOTES ORDER SUMMARY
+          </span>
+          <h3 id="cart-modal-title" class="font-editorial text-3xl sm:text-[2.25rem] font-normal text-atelier-ink tracking-tight mt-2 leading-none">
+            Your Cart &amp; Receipt
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="close-cart-modal"
+          aria-label="Close cart and receipt modal"
+          class="w-9 h-9 rounded-full bg-atelier-blush hover:bg-atelier-rose text-atelier-muted flex items-center justify-center text-sm font-medium shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-5 rounded-3xl bg-white border border-atelier-rose p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="buyer-username-input" class="block font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-atelier-ink mb-2">
+              YOUR NAME / USERNAME
+            </label>
+            <input
+              id="buyer-username-input"
+              type="text"
+              placeholder="Name or @username"
+              class="modal-input-pill"
+            />
+          </div>
+
+          <div>
+            <label for="buyer-payment-select" class="block font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-atelier-ink mb-2">
+              MODE OF PAYMENT
+            </label>
+            <select id="buyer-payment-select" class="modal-input-pill">
+              <option value="GCash">GCash</option>
+              <option value="MariBank">MariBank</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="buyer-gmail-input" class="block font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-atelier-ink mb-2">
+            GMAIL ADDRESS
+          </label>
+          <input
+            id="buyer-gmail-input"
+            type="email"
+            placeholder="yourname@gmail.com"
+            class="modal-input-pill"
+          />
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div id="cart-items-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-atelier-rose space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <span class="font-editorial text-xl sm:text-2xl font-normal text-atelier-ink">Total Amount:</span>
+          <span id="cart-total-amount" class="font-editorial text-3xl sm:text-[2.1rem] font-normal text-atelier-deep">₱0</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <button
+            type="button"
+            id="download-receipt-png-btn"
+            class="flex-1 px-5 py-3 rounded-full bg-atelier-accent hover:bg-atelier-deep text-white text-xs sm:text-sm font-semibold shadow-sm"
+          >
+            Download Order Receipt
+          </button>
+          <button
+            type="button"
+            id="modal-view-payment-btn"
+            class="px-5 py-3 rounded-full bg-white hover:bg-atelier-blush text-atelier-ink border border-atelier-rose text-xs sm:text-sm font-medium"
+          >
+            View Payment Details
+          </button>
+        </div>
+
+        <div class="text-center pt-1">
+          <a
+            href="https://www.tiktok.com/@chisee_atelier_educnotes"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block text-xs font-medium text-atelier-deep hover:text-atelier-accent underline underline-offset-4"
+          >
+            Send Receipt &amp; Proof of Payment on TikTok (@chisee_atelier_educnotes)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CHISEE NOTES PAYMENT DETAILS MODAL -->
+  <div
+    id="payment-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-atelier-ink/45 backdrop-blur-[2px]"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="payment-modal-title"
+  >
+    <div class="relative w-full max-w-[820px] max-h-[90vh] overflow-y-auto rounded-[1.85rem] bg-atelier-surface border-2 border-atelier-rose shadow-2xl p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-atelier-rose">
+        <div>
+          <span class="block font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-atelier-deep">
+            GCASH &bull; MARIBANK
+          </span>
+          <h3 id="payment-modal-title" class="font-editorial text-2xl sm:text-[1.8rem] font-normal text-atelier-ink mt-1 leading-tight">
+            Chisee Notes Payment Details
+          </h3>
+        </div>
+        <button
+          type="button"
+          id="close-payment-modal"
+          aria-label="Close payment details modal"
+          class="w-9 h-9 rounded-full bg-atelier-blush hover:bg-atelier-rose text-atelier-muted flex items-center justify-center text-sm font-medium shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+        <div class="md:col-span-6 rounded-[1.5rem] bg-atelier-blush border border-atelier-rose p-3">
+          <div
+            class="w-full min-h-[380px] sm:min-h-[450px] rounded-[1.15rem] bg-atelier-surface border border-atelier-rose overflow-hidden bg-cover bg-center"
+            style="background-image: url('MODE OF PAYMENT.jpg');"
+          >
+            <img
+              src="MODE OF PAYMENT.jpg"
+              alt="Mode of Payment"
+              class="w-full h-full min-h-[380px] sm:min-h-[450px] object-contain block"
+              onerror="this.style.display='none';"
+            />
+          </div>
+        </div>
+
+        <div class="md:col-span-6 flex flex-col justify-between gap-4">
+          <div class="how-to-avail-box px-5 pt-5 pb-4">
+            <h4 class="font-mono text-[10.5px] font-medium uppercase tracking-[0.13em] text-atelier-deep mb-2.5">
+              HOW TO AVAIL:
+            </h4>
+            <ol class="space-y-2 text-xs sm:text-[13.5px] text-atelier-ink leading-relaxed list-decimal list-inside">
+              <li>Download your PNG order receipt.</li>
+              <li>Send payment via <span class="font-medium">GCash</span> or <span class="font-medium">MariBank</span>.</li>
+              <li>Send this order receipt + proof of payment to our TikTok (<span class="font-medium">@chisee_atelier_educnotes</span>).</li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl bg-atelier-blush/85 border border-atelier-rose p-4 text-xs sm:text-[13px] text-atelier-muted leading-relaxed">
+            <p class="font-editorial italic text-atelier-ink font-medium mb-1">Delivery Reminder ♡</p>
+            <p>
+              Make sure your Gmail address in the receipt matches where you want your reviewer files or Google Drive access sent once payment is verified.
+            </p>
+          </div>
+
+          <a
+            href="https://www.tiktok.com/@chisee_atelier_educnotes"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center px-5 py-3 rounded-full bg-atelier-accent hover:bg-atelier-deep text-white text-xs sm:text-sm font-semibold shadow-sm"
+          >
+            Message @chisee_atelier_educnotes on TikTok
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CATALOG_SECTIONS = [
+        {
+          id: 'smaller-collections',
+          title: 'Smaller Collections',
+          items: [
+            {
+              id: 'rizal-take-all-10',
+              title: 'Life and Works of Dr. José Rizal — Take-All — ₱55 (10 files)',
+              metaLabel: 'TAKE-ALL · 10 FILES',
+              price: 55,
+              inclusions: [
+                '10 organized digital files covering Dr. José Rizal’s life, works, and writings',
+                'Clean summary notes and key exam points',
+                'Sent via Gmail upon payment confirmation'
+              ],
+              options: [{ id: 'std', label: '10 files', price: 55 }]
+            },
+            {
+              id: 'values-ed-take-all-12',
+              title: 'Values Education Notes — Take-All — ₱75 (12 files)',
+              metaLabel: 'TAKE-ALL · 12 FILES',
+              price: 75,
+              inclusions: [
+                '12 structured files on Values Education frameworks and concepts',
+                'Clear study tables and highlight summaries',
+                'Sent via Gmail upon payment confirmation'
+              ],
+              options: [{ id: 'std', label: '12 files', price: 75 }]
+            }
+          ]
+        },
+        {
+          id: 'individual-reviewers',
+          title: 'Individual Reviewers',
+          items: [
+            {
+              id: 'old-profed-pinned',
+              title: 'Old ProfEd Pinned Reviewer',
+              metaLabel: 'INDIVIDUAL REVIEWER',
+              price: 15,
+              inclusions: [
+                'Classic Professional Education reviewer notes',
+                'Quick-scan concepts and key definitions'
+              ],
+              options: [{ id: 'std', label: 'Individual Reviewer', price: 15 }]
+            },
+            {
+              id: 'new-upgraded-pink-profed',
+              title: 'New Upgraded Pink ProfEd Reviewer',
+              metaLabel: 'INDIVIDUAL REVIEWER',
+              price: 30,
+              inclusions: [
+                'Upgraded pink aesthetic layout with cleaner sections',
+                'Expanded Professional Education notes and highlights'
+              ],
+              options: [{ id: 'std', label: 'Individual Reviewer', price: 30 }]
+            },
+            {
+              id: 'gened-pink-95',
+              title: 'GenEd Pink Reviewer (95 pages)',
+              metaLabel: '95 PAGES',
+              price: 85,
+              inclusions: [
+                '95-page General Education reviewer in a clean pink layout',
+                'Covers core GenEd subjects with structured summaries'
+              ],
+              options: [{ id: 'std', label: 'GenEd Pink Reviewer (95 pages)', price: 85 }]
+            }
+          ]
+        },
+        {
+          id: 'profed-standalone',
+          title: 'ProfEd Standalone',
+          items: [
+            {
+              id: 'child-adolescent-dev-22',
+              title: 'Child and Adolescent Development (22 pages)',
+              metaLabel: '22 PAGES',
+              price: 20,
+              inclusions: ['22 pages of Child and Adolescent Development notes & key theorists'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (22 pages)', price: 20 }]
+            },
+            {
+              id: 'facilitating-learner-centered-28',
+              title: 'Facilitating Learner-Centered Teaching (28 pages)',
+              metaLabel: '28 PAGES',
+              price: 20,
+              inclusions: ['28 pages covering learner-centered approaches and classroom principles'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (28 pages)', price: 20 }]
+            },
+            {
+              id: 'assessment-of-learning-52',
+              title: 'Assessment of Learning 1 and 2 (52 pages)',
+              metaLabel: '52 PAGES',
+              price: 45,
+              inclusions: ['52 pages covering formative, summative, and classroom assessment'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (52 pages)', price: 45 }]
+            },
+            {
+              id: 'curriculum-dev-41',
+              title: 'Curriculum Development (41 pages)',
+              metaLabel: '41 PAGES',
+              price: 35,
+              inclusions: ['41 pages on curriculum design, models, and implementation'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (41 pages)', price: 35 }]
+            },
+            {
+              id: 'tech-teaching-learning-57',
+              title: 'Technology for Teaching and Learning 1 and 2 (57 pages)',
+              metaLabel: '57 PAGES',
+              price: 45,
+              inclusions: ['57 pages on educational technology integration and digital tools'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (57 pages)', price: 45 }]
+            },
+            {
+              id: 'teaching-profession-29',
+              title: 'The Teaching Profession (29 pages)',
+              metaLabel: '29 PAGES',
+              price: 20,
+              inclusions: ['29 pages on code of ethics, teacher rights, and profession standards'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (29 pages)', price: 20 }]
+            },
+            {
+              id: 'teacher-community-school-culture-41',
+              title: 'The Teacher and the Community, School Culture and Organizational Leadership (41 pages)',
+              metaLabel: '41 PAGES',
+              price: 35,
+              inclusions: ['41 pages covering school-community partnership and leadership'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (41 pages)', price: 35 }]
+            },
+            {
+              id: 'foundation-special-inclusive-ed-48',
+              title: 'Foundation of Special and Inclusive Education (48 pages)',
+              metaLabel: '48 PAGES',
+              price: 35,
+              inclusions: ['48 pages on inclusive education policies and diverse learners'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (48 pages)', price: 35 }]
+            },
+            {
+              id: 'building-new-literacies-49',
+              title: 'Building and Enhancing New Literacies Across the Curriculum (49 pages)',
+              metaLabel: '49 PAGES',
+              price: 35,
+              inclusions: ['49 pages covering media, digital, financial, and global literacies'],
+              options: [{ id: 'std', label: 'Standalone Reviewer (49 pages)', price: 35 }]
+            }
+          ]
+        },
+        {
+          id: 'specialized-collections',
+          title: 'SPECIALIZED ACADEMIC REVIEWER COLLECTIONS',
+          items: [
+            {
+              id: 'profed-master-reviewer-18',
+              title: 'PROFESSIONAL EDUCATION MASTER REVIEWER',
+              metaLabel: '18 FILES',
+              price: 89,
+              inclusions: [
+                '18 files compiling core Professional Education notes'
+              ],
+              options: [
+                { id: 'std-18', label: '18 files', price: 89 }
+              ]
+            },
+            {
+              id: 'gened-reviewer-collection-17',
+              title: 'GENERAL EDUCATION REVIEWER COLLECTION',
+              metaLabel: '17 FILES | 604 PAGES · 3 PACKAGES',
+              price: 69,
+              hasInclusionsModal: true,
+              inclusions: [
+                'Available Packages: GenEd Trial Package (5 files — ₱69), GenEd Lite Package (8 files — ₱109), GenEd Half Package (12 files — ₱139)'
+              ],
+              options: [
+                { id: 'gened-trial', label: 'GenEd Trial Package — 5 files', price: 69 },
+                { id: 'gened-lite', label: 'GenEd Lite Package — 8 files', price: 109 },
+                { id: 'gened-half', label: 'GenEd Half Package — 12 files', price: 139 }
+              ]
+            },
+            {
+              id: 'eng-major-set-1-12',
+              title: 'ENGLISH MAJORIZATION REVIEWER — SET 1',
+              metaLabel: '12 FILES · 3 PACKAGES',
+              price: 45,
+              hasInclusionsModal: true,
+              inclusions: [
+                'Available Packages: Theoretical Foundations Package (4 files + 2 — ₱45), Literature Package (4 files + 3 — ₱65), Methodology Package (4 files + 4 — ₱85)'
+              ],
+              options: [
+                { id: 'eng1-theoretical', label: 'Theoretical Foundations Package — 4 files + 2', price: 45 },
+                { id: 'eng1-literature', label: 'Literature Package — 4 files + 3', price: 65 },
+                { id: 'eng1-methodology', label: 'Methodology Package — 4 files + 4', price: 85 }
+              ]
+            },
+            {
+              id: 'eng-major-set-2-12',
+              title: 'ENGLISH MAJORIZATION REVIEWER — SET 2',
+              metaLabel: '12 FILES · 3 PACKAGES',
+              price: 79,
+              hasInclusionsModal: true,
+              inclusions: [
+                'Available Packages: English Trial Package (4 files — ₱79), English Lite Package (7 files — ₱119), English Half Package (10 files — ₱159)'
+              ],
+              options: [
+                { id: 'eng2-trial', label: 'English Trial Package — 4 files', price: 79 },
+                { id: 'eng2-lite', label: 'English Lite Package — 7 files', price: 119 },
+                { id: 'eng2-half', label: 'English Half Package — 10 files', price: 159 }
+              ]
+            },
+            {
+              id: 'bsed-major-filipino-19',
+              title: 'BSED MAJOR IN FILIPINO',
+              metaLabel: '19 FILES · 3 PACKAGES',
+              price: 59,
+              hasInclusionsModal: true,
+              inclusions: [
+                'Available Packages: Filipino Trial Package (5 files — ₱59), Filipino Lite Package (8 files — ₱99), Filipino Half Package (13 files — ₱129)'
+              ],
+              options: [
+                { id: 'fil-trial', label: 'Filipino Trial Package — 5 files', price: 59 },
+                { id: 'fil-lite', label: 'Filipino Lite Package — 8 files', price: 99 },
+                { id: 'fil-half', label: 'Filipino Half Package — 13 files', price: 129 }
+              ]
+            },
+            {
+              id: 'acad-file-series-ge-profed-23',
+              title: 'ACAD FILE SERIES (GE & PROFED)',
+              metaLabel: '23 FILES · 3 PACKAGES',
+              price: 59,
+              hasInclusionsModal: true,
+              inclusions: [
+                'Available Packages: GE & ProfEd Starter Package (8 files — ₱59), GE & ProfEd Essential Package (12 files — ₱99), GE & ProfEd Premium Package (15 files — ₱129)'
+              ],
+              options: [
+                { id: 'acad-starter', label: 'GE & ProfEd Starter Package — 8 files', price: 59 },
+                { id: 'acad-essential', label: 'GE & ProfEd Essential Package — 12 files', price: 99 },
+                { id: 'acad-premium', label: 'GE & ProfEd Premium Package — 15 files', price: 129 }
+              ]
+            },
+            {
+              id: 'beced-specialization-series-22',
+              title: 'BECED SPECIALIZATION FILE SERIES',
+              metaLabel: '22 FILES · 3 PACKAGES',
+              price: 59,
+              hasInclusionsModal: true,
+              inclusions: [
+                'Available Packages: BECED Trial Package (5 + 1 files — ₱59), BECED Lite Package (8 + 2 files — ₱99), BECED Half Package (15 + 2 files — ₱159)'
+              ],
+              options: [
+                { id: 'beced-trial', label: 'BECED Trial Package — 5 + 1 files', price: 59 },
+                { id: 'beced-lite', label: 'BECED Lite Package — 8 + 2 files', price: 99 },
+                { id: 'beced-half', label: 'BECED Half Package — 15 + 2 files', price: 159 }
+              ]
+            },
+            {
+              id: 'bsed-major-pe-10',
+              title: 'BSED MAJOR IN PHYSICAL EDUCATION (PE)',
+              metaLabel: '10 FILES',
+              price: 149,
+              inclusions: [
+                '10 files for BSEd Major in Physical Education (PE)'
+              ],
+              options: [
+                { id: 'pe-std', label: '10 files', price: 149 }
+              ]
+            }
+          ]
+        }
+      ];
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let cart = [];
+
+      const catalogSectionsRoot = document.getElementById('catalog-sections-root');
+      const emptyCatalogState = document.getElementById('empty-catalog-state');
+      const searchInput = document.getElementById('search-input');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+
+      const navCartSummary = document.getElementById('nav-cart-summary');
+      const toolbarCartCount = document.getElementById('toolbar-cart-count');
+      const navOrderBtn = document.getElementById('nav-order-btn');
+      const toolbarMyOrderBtn = document.getElementById('toolbar-my-order-btn');
+      const navPaymentBtn = document.getElementById('nav-payment-btn');
+
+      const inclusionsModal = document.getElementById('inclusions-modal');
+      const closeInclusionsBtn = document.getElementById('close-inclusions-modal');
+      const inclusionsTitle = document.getElementById('inclusions-title');
+      const inclusionsList = document.getElementById('inclusions-list');
+      const inclusionsOptionsList = document.getElementById('inclusions-options-list');
+      const inclusionsStartingPrice = document.getElementById('inclusions-starting-price');
+      const inclusionsToOrderBtn = document.getElementById('inclusions-to-order-btn');
+
+      const cartModal = document.getElementById('cart-modal');
+      const closeCartBtn = document.getElementById('close-cart-modal');
+      const cartItemsList = document.getElementById('cart-items-list');
+      const cartTotalAmount = document.getElementById('cart-total-amount');
+      const buyerUsernameInput = document.getElementById('buyer-username-input');
+      const buyerPaymentSelect = document.getElementById('buyer-payment-select');
+      const buyerGmailInput = document.getElementById('buyer-gmail-input');
+      const downloadReceiptBtn = document.getElementById('download-receipt-png-btn');
+      const modalViewPaymentBtn = document.getElementById('modal-view-payment-btn');
+
+      const paymentModal = document.getElementById('payment-modal');
+      const closePaymentBtn = document.getElementById('close-payment-modal');
+
+      const toastContainer = document.getElementById('toast-container');
+
+      function formatPeso(amount) {
+        return '₱' + Number(amount || 0).toLocaleString('en-PH');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-banner rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3';
+        toast.setAttribute('role', 'status');
+        toast.innerHTML = `<span>୨ৎ ${escapeHtml(message)}</span>`;
+        toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2500);
+      }
+
+      function findItemById(itemId) {
+        for (const sec of CATALOG_SECTIONS) {
+          const found = sec.items.find((it) => it.id === itemId);
+          if (found) return { item: found, section: sec };
+        }
+        return null;
+      }
+
+      function addToCart(itemId, optionId) {
+        const lookup = findItemById(itemId);
+        if (!lookup) return;
+        const { item } = lookup;
+        const opt = item.options.find((o) => o.id === optionId) || item.options[0];
+        if (!opt) return;
+        const key = `${item.id}::${opt.id}`;
+
+        const existing = cart.find((c) => c.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            key,
+            itemId: item.id,
+            optionId: opt.id,
+            title: item.title,
+            optionLabel: opt.label,
+            unitPrice: opt.price,
+            qty: 1,
+          });
+        }
+
+        updateCartUI();
+        showToast(`Added "${item.title}" (${opt.label}) to order.`);
+      }
+
+      function changeCartQty(key, delta) {
+        const idx = cart.findIndex((c) => c.key === key);
+        if (idx === -1) return;
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        updateCartUI();
+      }
+
+      function getCartTotals() {
+        let totalQty = 0;
+        let totalAmount = 0;
+        for (const entry of cart) {
+          totalQty += entry.qty;
+          totalAmount += entry.unitPrice * entry.qty;
+        }
+        return { totalQty, totalAmount };
+      }
+
+      function updateCartUI() {
+        const { totalQty, totalAmount } = getCartTotals();
+        navCartSummary.textContent = String(totalQty);
+        toolbarCartCount.textContent = String(totalQty);
+        cartTotalAmount.textContent = formatPeso(totalAmount);
+
+        if (cart.length === 0) {
+          cartItemsList.innerHTML = `
+            <div class="rounded-3xl bg-white border border-atelier-rose px-5 py-9 text-center">
+              <p class="font-editorial text-xl font-normal text-atelier-ink">Your order list is empty</p>
+              <p class="text-xs text-atelier-muted mt-1.5">
+                Browse the reviewers and tap <span class="font-mono">ADD TO CART</span> or <span class="font-mono">VIEW INCLUSIONS</span>.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        cartItemsList.innerHTML = cart
+          .map(
+            (entry) => `
+            <div class="cart-line-card flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-editorial text-sm sm:text-base font-normal text-atelier-ink truncate">${escapeHtml(entry.title)}</p>
+                <p class="font-mono text-[11px] text-atelier-muted">
+                  ${escapeHtml(entry.optionLabel)} · ${formatPeso(entry.unitPrice)} each
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  class="qty-circle-btn"
+                  data-cart-dec="${escapeHtml(entry.key)}"
+                  aria-label="Decrease quantity"
+                >−</button>
+                <span class="font-mono text-xs font-medium text-atelier-ink min-w-[1.4rem] text-center">${entry.qty}</span>
+                <button
+                  type="button"
+                  class="qty-circle-btn"
+                  data-cart-inc="${escapeHtml(entry.key)}"
+                  aria-label="Increase quantity"
+                >+</button>
+                <span class="font-mono text-xs sm:text-sm font-medium text-atelier-deep ml-1 min-w-[3.5rem] text-right">
+                  ${formatPeso(entry.unitPrice * entry.qty)}
+                </span>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function getFilteredSections() {
+        const q = searchQuery.trim().toLowerCase();
+
+        return CATALOG_SECTIONS.filter((sec) => activeFilter === 'all' || sec.id === activeFilter)
+          .map((sec) => {
+            const matchingItems = sec.items.filter((item) => {
+              if (!q) return true;
+              const hay = [
+                item.title,
+                item.metaLabel,
+                sec.title,
+                ...(item.inclusions || []),
+                ...(item.options || []).map((o) => o.label),
+              ]
+                .join(' ')
+                .toLowerCase();
+              return hay.includes(q);
+            });
+            return { ...sec, items: matchingItems };
+          })
+          .filter((sec) => sec.items.length > 0);
+      }
+
+      function renderCatalog() {
+        const sections = getFilteredSections();
+
+        if (sections.length === 0) {
+          catalogSectionsRoot.innerHTML = '';
+          emptyCatalogState.classList.remove('hidden');
+          return;
+        }
+
+        emptyCatalogState.classList.add('hidden');
+
+        catalogSectionsRoot.innerHTML = sections
+          .map(
+            (sec) => `
+            <div>
+              <div class="flex items-baseline justify-between gap-2 pb-2.5 mb-5 border-b border-atelier-rose">
+                <h3 class="font-editorial text-2xl sm:text-3xl font-normal text-atelier-ink">${escapeHtml(sec.title)}</h3>
+                <span class="font-mono text-xs text-atelier-muted shrink-0">${sec.items.length} items</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${sec.items
+                  .map((item) => {
+                    const priceDisplay = item.hasInclusionsModal
+                      ? `FROM ${formatPeso(item.price)}`
+                      : formatPeso(item.price);
+
+                    const actionBtn = item.hasInclusionsModal
+                      ? `<button
+                          type="button"
+                          data-open-inclusions="${escapeHtml(item.id)}"
+                          class="px-4 py-2 rounded-full bg-atelier-accent hover:bg-atelier-deep text-white font-mono text-[10.5px] font-semibold uppercase tracking-wider shadow-2xs"
+                        >
+                          VIEW INCLUSIONS
+                        </button>`
+                      : `<button
+                          type="button"
+                          data-quick-add="${escapeHtml(item.id)}"
+                          class="px-4 py-2 rounded-full bg-atelier-accent hover:bg-atelier-deep text-white font-mono text-[10.5px] font-semibold uppercase tracking-wider shadow-2xs"
+                        >
+                          ADD TO CART
+                        </button>`;
+
+                    return `
+                      <article class="reviewer-card rounded-3xl flex flex-col justify-between min-h-[195px]">
+                        <div class="p-5 pt-6">
+                          <p class="font-mono text-[10px] font-medium uppercase tracking-[0.11em] text-atelier-muted">
+                            ${escapeHtml(item.metaLabel)}
+                          </p>
+                          <h4 class="font-editorial text-lg sm:text-xl font-normal text-atelier-ink leading-snug mt-2">
+                            ${escapeHtml(item.title)}
+                          </h4>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                          <span class="font-editorial font-normal text-atelier-ink ${item.hasInclusionsModal ? 'font-mono text-xs uppercase tracking-wide' : 'text-base sm:text-lg'}">
+                            ${escapeHtml(priceDisplay)}
+                          </span>
+                          ${actionBtn}
+                        </div>
+                      </article>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      function openModal(modalEl) {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modalEl) {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+        const anyOpen = [inclusionsModal, cartModal, paymentModal].some(
+          (m) => !m.classList.contains('hidden')
+        );
+        if (!anyOpen) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function openInclusionsModal(itemId) {
+        const lookup = findItemById(itemId);
+        if (!lookup) return;
+        const { item } = lookup;
+
+        inclusionsTitle.textContent = item.title;
+        inclusionsList.innerHTML = (item.inclusions || [])
+          .map(
+            (inc) => `
+            <li class="flex items-start gap-2">
+              <span class="text-atelier-accent mt-0.5">✿</span>
+              <span>${escapeHtml(inc)}</span>
+            </li>
+          `
+          )
+          .join('');
+
+        const filteredOptions = (item.options || []).filter(
+          (opt) => !/take-?all/i.test(opt.label)
+        );
+
+        inclusionsOptionsList.innerHTML = filteredOptions
+          .map(
+            (opt) => `
+            <div class="flex items-center justify-between gap-3 rounded-2xl bg-white border border-atelier-rose px-4 py-3">
+              <div>
+                <p class="text-xs sm:text-sm font-medium text-atelier-ink">${escapeHtml(opt.label)}</p>
+                <p class="font-mono text-xs text-atelier-deep font-medium">${formatPeso(opt.price)}</p>
+              </div>
+              <button
+                type="button"
+                data-inc-add-item="${escapeHtml(item.id)}"
+                data-inc-add-opt="${escapeHtml(opt.id)}"
+                class="px-4 py-2 rounded-full bg-atelier-accent hover:bg-atelier-deep text-white text-xs font-semibold shrink-0"
+              >
+                Add to Cart
+              </button>
+            </div>
+          `
+          )
+          .join('');
+
+        inclusionsStartingPrice.textContent = `From ${formatPeso(item.price)}`;
+        openModal(inclusionsModal);
+      }
+
+      function downloadOrderReceiptPng() {
+        const buyer = (buyerUsernameInput.value || '').trim() || 'Guest Student';
+        const payment = buyerPaymentSelect.value || 'GCash';
+        const gmail = (buyerGmailInput.value || '').trim() || 'Not provided';
+        const { totalAmount } = getCartTotals();
+
+        const canvas = document.createElement('canvas');
+        const width = 760;
+        const lineHeight = 28;
+        const itemLines = cart.length > 0 ? cart.length : 1;
+        const height = 390 + itemLines * lineHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff8fa';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.strokeStyle = '#e6afc0';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(18, 18, width - 36, height - 36);
+
+        ctx.fillStyle = '#8f3d5a';
+        ctx.font = 'bold 28px "Playfair Display", Georgia, serif';
+        ctx.fillText('Chisee Notes — Order Receipt', 48, 72);
+
+        ctx.fillStyle = '#7a4b5f';
+        ctx.font = '14px "Space Mono", monospace';
+        ctx.fillText(`Date: ${new Date().toLocaleString()}`, 48, 102);
+
+        ctx.fillStyle = '#3e222c';
+        ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`Name / Username: ${buyer}`, 48, 148);
+        ctx.fillText(`Mode of Payment: ${payment}`, 48, 176);
+        ctx.fillText(`Gmail Address: ${gmail}`, 48, 204);
+
+        let y = 255;
+        ctx.fillStyle = '#8f3d5a';
+        ctx.font = 'bold 14px "Space Mono", monospace';
+        ctx.fillText('ORDER ITEMS', 48, y);
+        y += 28;
+
+        ctx.fillStyle = '#3e222c';
+        ctx.font = '15px "Plus Jakarta Sans", sans-serif';
+        if (cart.length === 0) {
+          ctx.fillText('No items selected', 48, y);
+          y += lineHeight;
+        } else {
+          for (const entry of cart) {
+            ctx.fillText(
+              `${entry.qty}x ${entry.title} (${entry.optionLabel}) — ${formatPeso(entry.unitPrice * entry.qty)}`,
+              48,
+              y
+            );
+            y += lineHeight;
+          }
+        }
+
+        y += 18;
+        ctx.strokeStyle = '#f8dce3';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(48, y);
+        ctx.lineTo(width - 48, y);
+        ctx.stroke();
+
+        y += 38;
+        ctx.fillStyle = '#8f3d5a';
+        ctx.font = 'bold 24px "Playfair Display", Georgia, serif';
+        ctx.fillText(`Total Amount: ${formatPeso(totalAmount)}`, 48, y);
+
+        const link = document.createElement('a');
+        link.download = 'chisee-notes-order-receipt.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Order receipt PNG downloaded.');
+      }
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          activeFilter = pill.getAttribute('data-filter') || 'all';
+          filterPills.forEach((p) => {
+            const isActive = p === pill;
+            p.classList.toggle('bg-atelier-accent', isActive);
+            p.classList.toggle('text-white', isActive);
+            p.classList.toggle('shadow-sm', isActive);
+            p.classList.toggle('bg-white', !isActive);
+            p.classList.toggle('text-atelier-ink', !isActive);
+            p.classList.toggle('border', !isActive);
+            p.classList.toggle('border-atelier-rose', !isActive);
+          });
+          renderCatalog();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderCatalog();
+      });
+
+      clearFiltersBtn.addEventListener('click', () => {
+        activeFilter = 'all';
+        searchQuery = '';
+        searchInput.value = '';
+        filterPills.forEach((p, idx) => {
+          const isFirst = idx === 0;
+          p.classList.toggle('bg-atelier-accent', isFirst);
+          p.classList.toggle('text-white', isFirst);
+          p.classList.toggle('shadow-sm', isFirst);
+          p.classList.toggle('bg-white', !isFirst);
+          p.classList.toggle('text-atelier-ink', !isFirst);
+          p.classList.toggle('border', !isFirst);
+          p.classList.toggle('border-atelier-rose', !isFirst);
+        });
+        renderCatalog();
+      });
+
+      catalogSectionsRoot.addEventListener('click', (e) => {
+        const incBtn = e.target.closest('[data-open-inclusions]');
+        if (incBtn) {
+          openInclusionsModal(incBtn.getAttribute('data-open-inclusions'));
+          return;
+        }
+        const addBtn = e.target.closest('[data-quick-add]');
+        if (addBtn) {
+          const itemId = addBtn.getAttribute('data-quick-add');
+          const lookup = findItemById(itemId);
+          if (lookup && lookup.item.options.length > 0) {
+            addToCart(itemId, lookup.item.options[0].id);
+          }
+        }
+      });
+
+      inclusionsOptionsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-inc-add-item]');
+        if (!btn) return;
+        addToCart(btn.getAttribute('data-inc-add-item'), btn.getAttribute('data-inc-add-opt'));
+      });
+
+      cartItemsList.addEventListener('click', (e) => {
+        const decBtn = e.target.closest('[data-cart-dec]');
+        if (decBtn) {
+          changeCartQty(decBtn.getAttribute('data-cart-dec'), -1);
+          return;
+        }
+        const incBtn = e.target.closest('[data-cart-inc]');
+        if (incBtn) {
+          changeCartQty(incBtn.getAttribute('data-cart-inc'), 1);
+        }
+      });
+
+      navOrderBtn.addEventListener('click', () => openModal(cartModal));
+      toolbarMyOrderBtn.addEventListener('click', () => openModal(cartModal));
+      inclusionsToOrderBtn.addEventListener('click', () => {
+        closeModal(inclusionsModal);
+        openModal(cartModal);
+      });
+
+      navPaymentBtn.addEventListener('click', () => openModal(paymentModal));
+      modalViewPaymentBtn.addEventListener('click', () => {
+        closeModal(cartModal);
+        openModal(paymentModal);
+      });
+
+      closeInclusionsBtn.addEventListener('click', () => closeModal(inclusionsModal));
+      closeCartBtn.addEventListener('click', () => closeModal(cartModal));
+      closePaymentBtn.addEventListener('click', () => closeModal(paymentModal));
+
+      [inclusionsModal, cartModal, paymentModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!paymentModal.classList.contains('hidden')) closeModal(paymentModal);
+          else if (!cartModal.classList.contains('hidden')) closeModal(cartModal);
+          else if (!inclusionsModal.classList.contains('hidden')) closeModal(inclusionsModal);
+        }
+      });
+
+      downloadReceiptBtn.addEventListener('click', downloadOrderReceiptPng);
+
+      renderCatalog();
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>
